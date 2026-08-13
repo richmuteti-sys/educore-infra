@@ -1,0 +1,8 @@
+backend/
+frontend/
+backups/
+uploads/
+traefik/
+*.bak
+node_modules/
+.env
