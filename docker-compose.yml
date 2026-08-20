@@ -10,6 +10,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./traefik/traefik.yml:/traefik.yml:ro
       - ./traefik/letsencrypt:/letsencrypt
+      - ./traefik/dynamic:/dynamic
     networks:
       - educore_network
 
@@ -35,11 +36,12 @@ services:
       - postgres
     volumes:
       - ./uploads:/app/uploads
+      - ./traefik/dynamic:/traefik-dynamic
     networks:
       - educore_network
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.api.rule=(Host(`educore.richtechsolutions.co.ke`) || Host(`educore.ke`)) && (PathPrefix(`/api`) || PathPrefix(`/health`) || PathPrefix(`/uploads`))"
+      - "traefik.http.routers.api.rule=(Host(`educore.richtechsolutions.co.ke`) || Host(`educore.ke`) || HostRegexp(`{subdomain:[a-z0-9-]+}.educore.ke`)) && (PathPrefix(`/api`) || PathPrefix(`/health`) || PathPrefix(`/uploads`))"
       - "traefik.http.routers.api.entrypoints=websecure"
       - "traefik.http.routers.api.tls=true"
       - "traefik.http.routers.api.tls.certresolver=letsencrypt"
@@ -57,7 +59,7 @@ services:
       - educore_network
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.ui.rule=Host(`educore.richtechsolutions.co.ke`) || Host(`educore.ke`)"
+      - "traefik.http.routers.ui.rule=Host(`educore.richtechsolutions.co.ke`) || Host(`educore.ke`) || HostRegexp(`{subdomain:[a-zA-Z0-9-]+}.educore.ke`)"
       - "traefik.http.routers.ui.entrypoints=websecure"
       - "traefik.http.routers.ui.tls=true"
       - "traefik.http.routers.ui.tls.certresolver=letsencrypt"
