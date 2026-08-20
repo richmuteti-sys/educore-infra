@@ -2,7 +2,8 @@ backend/
 frontend/
 backups/
 uploads/
-traefik/
+traefik/letsencrypt/
+traefik/dynamic/
 *.bak
 node_modules/
 .env
